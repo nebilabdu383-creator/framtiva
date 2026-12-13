@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAMTIVA | Bemanning & Rekrytering</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #10233F;
+  color: #FFFFFF;
+  line-height: 1.7;
+}
+
+header {
+  background: #10233F;
+  padding: 24px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #294363;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #A9C9EF;
+}
+
+section {
+  padding: 85px 8%;
+  background: #10233F;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 280px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  color: #D1DDED;
+  font-size: 18px;
+  max-width: 550px;
+}
+
+.hero-image {
+  flex: 1;
+  min-width: 280px;
+  max-width: 550px;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  background: white;
+  color: #10233F;
+  padding: 14px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #DCE8F5;
+}
+
+.section-title {
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-description {
+  text-align: center;
+  color: #D1DDED;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.service-card {
+  background: #193653;
+  border: 1px solid #34516F;
+  padding: 32px;
+  border-radius: 10px;
+}
+
+.service-card h3 {
+  margin-bottom: 15px;
+  font-size: 21px;
+}
+
+.service-card p {
+  color: #D1DDED;
+}
+
+.about {
+  background: #142B49;
+  text-align: center;
+}
+
+.about p {
+  color: #D1DDED;
+  max-width: 750px;
+  margin: auto;
+}
+
+.contact {
+  background: #10233F;
+}
+
+.contact-container {
+  max-width: 750px;
+  margin: auto;
+  background: #193653;
+  border: 1px solid #34516F;
+  padding: 40px;
+  border-radius: 12px;
+}
+
+.contact-container h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 23px;
+}
+
+form {
+  display: grid;
+  gap: 17px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #526B86;
+  border-radius: 5px;
+  background: #10233F;
+  color: white;
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #C0CEDD;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+button {
+  background: white;
+  color: #10233F;
+  border: none;
+  padding: 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #DCE8F5;
+}
+
+footer {
+  background: #0B192D;
+  border-top: 1px solid #294363;
+  text-align: center;
+  padding: 35px;
+  color: #D1DDED;
+}
+
+@media(max-width: 700px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    text-align: center;
+    padding-top: 65px;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .contact-container {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FRAMTIVA</div>
+
+  <nav>
+    <a href="#home">Hem</a>
+    <a href="#jobs">Lediga jobb</a>
+    <a href="#employers">För arbetsgivare</a>
+    <a href="#about">Om oss</a>
+    <a href="#contact">Kontakta oss</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Mångfalden som bygger Sveriges framtid.</h1>
+
+    <p>
+      Tillsammans skapar vi möjligheter för människor
+      och företag. Varje människa har potential att
+      göra skillnad.
+    </p>
+
+    <a href="#jobs" class="btn">Lediga jobb →</a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
+      alt="Kollegor som arbetar tillsammans"
+    >
+  </div>
+</section>
+
+<section id="jobs">
+  <h2 class="section-title">Lediga jobb</h2>
+
+  <p class="section-description">
+    Är du redo för nästa steg i din karriär?
+    Här vill vi samla framtida jobbmöjligheter hos Framtiva.
+  </p>
+</section>
+
+<section id="employers">
+  <h2 class="section-title">För arbetsgivare</h2>
+
+  <p class="section-description">
+    Behöver ditt företag personal?
+    Framtivas vision är att skapa möjligheter
+    genom att föra samman företag och människor.
+  </p>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">Om Framtiva</h2>
+
+  <p>
+    Framtiva är en företagsidé med fokus på människor,
+    mångfald och framtidens möjligheter.
+    Vi tror på att alla människor har något värdefullt
+    att bidra med.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Kontakta oss</h2>
+
+  <p class="section-description">
+    Tveka inte att kontakta oss om ni har funderingar
+    eller frågor. Vi besvarar era frågor via mejl
+    och kontaktformuläret här. Varmt välkomna!
+  </p>
+
+  <div class="contact-container">
+    <h3>Skriv till oss direkt</h3>
+
+    <form action="mailto:nebilframtiva@gmail.com"
+          method="post"
+          enctype="text/plain">
+
+      <input type="text"
+             name="Namn"
+             placeholder="Namn"
+             required>
+
+      <input type="tel"
+             name="Telefonnummer"
+             placeholder="Telefonnummer">
+
+      <input type="email"
+             name="E-post"
+             placeholder="E-post"
+             required>
+
+      <input type="text"
+             name="Rubrik"
+             placeholder="Rubrik"
+             required>
+
+      <textarea name="Meddelande"
+                placeholder="Ditt meddelande"
+                required></textarea>
+
+      <button type="submit">Skicka meddelande</button>
+
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 FRAMTIVA. Alla rättigheter förbehållna.</p>
+  <p>En företagsidé under utveckling.</p>
+</footer>
+
+</body>
+</html>
