@@ -1,393 +1,233 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Framtiva Bemanning | Bemanning & Rekrytering</title>
-<meta name="description" content="Framtiva Bemanning vill skapa möjligheter genom att föra samman människor och företag.">
-
+<title>Lediga jobb | Framtiva Bemanning</title>
+<meta name="description" content="Se lediga jobb hos Framtiva Bemanning. Sök och filtrera på ort och arbetsområde.">
+<!-- Ta bort nästa rad när ni publicerar riktiga annonser, så att sidan kan hittas i Google -->
+<meta name="robots" content="noindex">
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+:root{--bg:#10233F;--bg2:#142B49;--deep:#0B192D;--card:#193653;--line:#34516F;--text:#fff;--muted:#D1DDED;--sky:#A9C9EF;--amber:#F5B94A;--serif:Georgia,"Times New Roman",serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:8%;top:-60px;background:#fff;color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:bold;z-index:100}
+.skip:focus{top:10px}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.15}
+
+header{position:sticky;top:0;z-index:50;background:rgba(16,35,63,.96);border-bottom:1px solid #294363;padding:16px 8%}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{color:var(--text);text-decoration:none;font-size:24px;font-weight:bold;letter-spacing:2px;line-height:1.3}
+.logo span{display:block;font-size:11px;letter-spacing:5px;font-weight:normal;color:var(--sky)}
+nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--sky)}
+.btn{display:inline-block;background:var(--amber);color:var(--bg);padding:12px 26px;border-radius:999px;text-decoration:none;font:bold 15px Arial,Helvetica,sans-serif;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#FFD27F}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--sky)}
+.btn.ghost:hover{background:rgba(169,201,239,.15)}
+nav .btn{padding:9px 20px;font-size:14px}
+nav .btn:hover{color:var(--bg)}
+
+.top{padding:64px 8% 28px}
+.top h1{font-size:clamp(36px,5vw,56px);margin-bottom:14px}
+.top p.lead{color:var(--muted);font-size:18px;max-width:640px}
+.notice{margin-top:26px;border:1px solid var(--amber);background:rgba(245,185,74,.1);border-radius:12px;padding:16px 20px;max-width:760px;font-size:15px}
+.notice strong{color:var(--amber)}
+
+.filters{background:var(--bg2);border-top:1px solid #294363;border-bottom:1px solid #294363;padding:26px 8%}
+.bar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:16px;align-items:end}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;padding:13px 14px;border:1px solid #6B84A0;border-radius:8px;background:var(--bg);color:#fff;font:16px Arial,Helvetica,sans-serif}
+input::placeholder{color:#A9B9CB}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A9C9EF 50%),linear-gradient(135deg,#A9C9EF 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+
+.list{padding:40px 8% 90px}
+.count{color:var(--muted);margin-bottom:22px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+.job:hover{border-color:var(--sky);transform:translateY(-3px)}
+.badge{align-self:flex-start;background:var(--amber);color:var(--bg);font:bold 12px Arial,sans-serif;letter-spacing:1px;padding:3px 10px;border-radius:999px}
+.job h3{font-size:24px}
+dl.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+dl.meta dt{color:var(--sky)}
+dl.meta dd{color:var(--text)}
+.job p{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.job .btn{margin-top:auto;align-self:flex-start}
+.empty{text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.empty .btn{margin-top:16px}
+
+dialog{margin:auto;width:calc(100% - 28px);max-width:720px;max-height:90vh;overflow:auto;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:0}
+dialog::backdrop{background:rgba(5,12,24,.75)}
+.dlg{padding:34px}
+.dlg h2{font-size:clamp(26px,4vw,34px);margin:10px 0 14px}
+.dlg h3{font-size:20px;margin:26px 0 8px}
+.dlg p,.dlg li{color:var(--muted)}
+.dlg ul{padding-left:22px}
+.dlg li{margin-bottom:4px}
+.x{float:right;margin-left:12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.dnote{margin-top:22px;font-size:14px;border-left:3px solid var(--amber);padding-left:12px;color:var(--muted)}
+
+footer{background:var(--deep);border-top:1px solid #294363;text-align:center;padding:34px 8%;color:var(--muted)}
+footer a{color:var(--sky)}
+
+@media(max-width:860px){
+  .bar{grid-template-columns:1fr 1fr}
+  .bar .s{grid-column:1/-1}
+  header .wrap{justify-content:center}
+  nav{justify-content:center;gap:16px}
 }
-
-html {
-  scroll-behavior: smooth;
+@media(max-width:520px){
+  .bar{grid-template-columns:1fr}
+  .top{padding-top:44px}
+  .dlg{padding:24px}
+  .actions .btn{width:100%;text-align:center}
 }
-
-body {
-  background: #10233F;
-  color: #FFFFFF;
-  line-height: 1.7;
-}
-
-header {
-  background: #10233F;
-  padding: 24px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #294363;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 5px;
-  font-weight: normal;
-  color: #A9C9EF;
-}
-
-nav {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #A9C9EF;
-}
-
-section {
-  padding: 85px 8%;
-  background: #10233F;
-}
-
-.hero {
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  flex-wrap: wrap;
-}
-
-.hero-content {
-  flex: 1;
-  min-width: 280px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 5vw, 58px);
-  line-height: 1.15;
-  margin-bottom: 25px;
-}
-
-.hero p {
-  color: #D1DDED;
-  font-size: 18px;
-  max-width: 550px;
-}
-
-.hero-image {
-  flex: 1;
-  min-width: 280px;
-  max-width: 550px;
-}
-
-.hero-image img {
-  width: 100%;
-  border-radius: 14px;
-  display: block;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 30px;
-  background: white;
-  color: #10233F;
-  padding: 14px 28px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.btn:hover {
-  background: #DCE8F5;
-}
-
-.section-title {
-  font-size: 36px;
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.section-description {
-  text-align: center;
-  color: #D1DDED;
-  max-width: 700px;
-  margin: 0 auto 45px;
-}
-
-.services {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 25px;
-}
-
-.service-card {
-  background: #193653;
-  border: 1px solid #34516F;
-  padding: 32px;
-  border-radius: 10px;
-}
-
-.service-card h3 {
-  margin-bottom: 15px;
-  font-size: 21px;
-}
-
-.service-card p {
-  color: #D1DDED;
-}
-
-.about {
-  background: #142B49;
-  text-align: center;
-}
-
-.about p {
-  color: #D1DDED;
-  max-width: 750px;
-  margin: auto;
-}
-
-.contact {
-  background: #10233F;
-}
-
-.contact-container {
-  max-width: 750px;
-  margin: auto;
-  background: #193653;
-  border: 1px solid #34516F;
-  padding: 40px;
-  border-radius: 12px;
-}
-
-.contact-container h3 {
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 23px;
-}
-
-form {
-  display: grid;
-  gap: 17px;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #526B86;
-  border-radius: 5px;
-  background: #10233F;
-  color: white;
-  font-size: 15px;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #C0CEDD;
-}
-
-textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-button {
-  background: white;
-  color: #10233F;
-  border: none;
-  padding: 15px;
-  border-radius: 5px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #DCE8F5;
-}
-
-footer {
-  background: #0B192D;
-  border-top: 1px solid #294363;
-  text-align: center;
-  padding: 35px;
-  color: #D1DDED;
-}
-
-@media(max-width: 700px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .hero {
-    text-align: center;
-    padding-top: 65px;
-  }
-
-  .hero p {
-    margin: auto;
-  }
-
-  .contact-container {
-    padding: 25px;
-  }
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.job,.btn{transition:none}.job:hover{transform:none}}
 </style>
 </head>
-
 <body>
+<a class="skip" href="#jobs">Hoppa till jobben</a>
 
 <header>
-  <div class="logo">
-    FRAMTIVA
-    <span>BEMANNING</span>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Framtiva Bemanning, till startsidan">FRAMTIVA<span>BEMANNING</span></a>
+    <nav aria-label="Huvudmeny">
+      <a href="index.html#employers">För arbetsgivare</a>
+      <a href="index.html#about">Om oss</a>
+      <a href="jobb.html" aria-current="page">Lediga jobb</a>
+      <a class="btn" href="index.html#contact">Kontakta oss</a>
+    </nav>
   </div>
-
-  <nav>
-    <a href="#home">Hem</a>
-    <a href="#jobs">Lediga jobb</a>
-    <a href="#employers">För arbetsgivare</a>
-    <a href="#about">Om oss</a>
-    <a href="#contact">Kontakta oss</a>
-  </nav>
 </header>
 
 <main>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Mångfalden som bygger Sveriges framtid.</h1>
-
-    <p>
-      Människor och möjligheter hör ihop.
-      Vår vision är att föra samman företag
-      med människor som vill utvecklas och bidra.
-    </p>
-
-    <a href="#jobs" class="btn">Lediga jobb →</a>
-  </div>
-
-  <div class="hero-image">
-    <img
-      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
-      alt="Kollegor som arbetar tillsammans"
-    >
+<section class="top">
+  <div class="wrap">
+    <h1>Lediga jobb</h1>
+    <p class="lead">Hitta din nästa möjlighet. Sök på ett yrke eller filtrera på ort och arbetsområde, och läs mer om tjänsten innan du ansöker.</p>
+    <div class="notice" id="notice" hidden>
+      <strong>DEMO:</strong> Annonserna på den här sidan är påhittade exempel som visar hur sidan fungerar. Det är inga riktiga lediga tjänster. Vill du lämna en intresseanmälan går det bra via <a href="index.html#contact" style="color:var(--sky)">kontaktformuläret</a>.
+    </div>
   </div>
 </section>
 
-<section id="jobs">
-  <h2 class="section-title">Lediga jobb</h2>
-
-  <p class="section-description">
-    Är du redo för nästa steg i din karriär?
-    Vår ambition är att skapa nya möjligheter
-    och hjälpa människor att hitta sin plats i arbetslivet.
-    Här kommer framtida jobbannonser att publiceras.
-  </p>
-</section>
-
-<section id="employers">
-  <h2 class="section-title">För arbetsgivare</h2>
-
-  <p class="section-description">
-    Behöver ditt företag personal?
-    Vår vision är att hjälpa företag att hitta rätt kompetens
-    och skapa långsiktiga samarbeten.
-    Tillsammans kan vi bygga framtidens arbetsplatser.
-  </p>
-</section>
-
-<section class="about" id="about">
-  <h2 class="section-title">Om Framtiva Bemanning</h2>
-
-  <p>
-    Framtiva Bemanning är en företagsidé med fokus på
-    människor, mångfald och framtidens möjligheter.
-    Vi tror att alla människor har något värdefullt
-    att bidra med. Vår vision är att skapa en bro
-    mellan arbetssökande och företag.
-  </p>
-</section>
-
-<section class="contact" id="contact">
-  <h2 class="section-title">Kontakta oss</h2>
-
-  <p class="section-description">
-    Tveka inte att kontakta oss om ni har funderingar
-    eller frågor. Vi besvarar era frågor via mejl
-    och kontaktformuläret här. Varmt välkomna!
-  </p>
-
-  <div class="contact-container">
-    <h3>Skriv till oss direkt</h3>
-
-    <form action="mailto:nebilframtiva@gmail.com"
-          method="post"
-          enctype="text/plain">
-
-      <input type="text"
-             name="Namn"
-             placeholder="Namn"
-             required>
-
-      <input type="tel"
-             name="Telefonnummer"
-             placeholder="Telefonnummer">
-
-      <input type="email"
-             name="E-post"
-             placeholder="E-post"
-             required>
-
-      <input type="text"
-             name="Rubrik"
-             placeholder="Rubrik"
-             required>
-
-      <textarea name="Meddelande"
-                placeholder="Ditt meddelande"
-                required></textarea>
-
-      <button type="submit">Skicka meddelande</button>
-
+<section class="filters" aria-label="Sök och filtrera jobb">
+  <div class="wrap">
+    <form class="bar" id="bar" role="search" onsubmit="return false">
+      <div class="s"><label for="q">Sök jobb</label><input type="search" id="q" placeholder="Till exempel lager, kundtjänst, Malmö"></div>
+      <div><label for="ort">Ort</label><select id="ort"><option value="">Alla orter</option></select></div>
+      <div><label for="omr">Arbetsområde</label><select id="omr"><option value="">Alla områden</option></select></div>
+      <button type="button" class="btn ghost" id="reset">Rensa</button>
     </form>
   </div>
 </section>
 
+<section class="list" id="jobs">
+  <div class="wrap">
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>Inga jobb matchade din sökning. Prova att ändra eller rensa filtren.</p>
+      <button type="button" class="btn" id="reset2">Visa alla jobb</button>
+    </div>
+  </div>
+</section>
 </main>
+
+<dialog id="dlg" aria-labelledby="dtitle"></dialog>
 
 <footer>
   <p>© 2026 FRAMTIVA BEMANNING. Alla rättigheter förbehållna.</p>
-  <p>En företagsidé under utveckling.</p>
+  <p>En företagsidé under utveckling. <a href="index.html#integritet">Integritetspolicy</a></p>
 </footer>
 
+<script>
+// Ändra till länk till ert ansökningsformulär när ni har ett
+var APPLY_URL = 'index.html#contact';
+
+// Byt ut demo-jobben mot riktiga annonser. Sätt demo:false på riktiga jobb.
+var jobs = [
+ {id:1,demo:true,title:'Lagermedarbetare',ort:'Stockholm',omr:'Lager & logistik',form:'Vikariat',
+  desc:'Som lagermedarbetare hjälper du ett växande e-handelslager att hålla ordning och leverera i tid. Du ingår i ett litet team där både tempo och noggrannhet är viktigt.',
+  tasks:['Plocka och packa kundordrar','Ta emot och lägga in inkommande varor','Hålla ordning på lagerplatser och hjälpa till vid inventering'],
+  reqs:['Förmåga att arbeta noggrant och i högt tempo','Kunskaper i svenska eller engelska','Truckkort är meriterande men inget krav']},
+ {id:2,demo:true,title:'Kundtjänstmedarbetare',ort:'Göteborg',omr:'Kundservice',form:'Deltid',
+  desc:'Du blir första kontakten för kunder som behöver hjälp med frågor om beställningar och leveranser. Rollen passar dig som gillar att lösa problem och möta människor med vänlighet.',
+  tasks:['Svara på frågor via telefon, e-post och chatt','Registrera ärenden och följa upp dem','Skicka vidare mer komplexa frågor till rätt person'],
+  reqs:['Goda kunskaper i svenska i tal och skrift','Van vid datorer och digitala system','Ett lugnt och serviceinriktat bemötande']},
+ {id:3,demo:true,title:'Receptionist',ort:'Malmö',omr:'Administration',form:'Heltid',
+  desc:'Ett kontorshotell behöver en receptionist som välkomnar besökare och ser till att kontoret är välorganiserat. Du är hyresgästernas och gästernas främsta kontaktperson.',
+  tasks:['Ta emot gäster och hantera växeln','Boka mötesrum och sköta post och paket','Utföra enklare administrativa uppgifter'],
+  reqs:['Professionellt och trevligt bemötande','God svenska och engelska','Erfarenhet av vanliga kontorsprogram']},
+ {id:4,demo:true,title:'Lokalvårdare',ort:'Uppsala',omr:'Städ & service',form:'Timanställning',
+  desc:'Vi söker dig som vill bidra till rena och trivsamma arbetsplatser. Arbetstiderna varierar och du kan ofta påverka hur många pass du tar.',
+  tasks:['Städa kontor, kök och sanitetsutrymmen','Fylla på förbrukningsmaterial','Arbeta efter checklistor och rutiner'],
+  reqs:['Ansvarstagande och punktlig','Kunna arbeta självständigt','Grundläggande kunskaper i svenska']},
+ {id:5,demo:true,title:'Restaurangbiträde',ort:'Stockholm',omr:'Restaurang & hotell',form:'Deltid',
+  desc:'En lunchrestaurang i city behöver fler som vill skapa en bra gästupplevelse. Du får arbeta i ett glatt team med tydliga rutiner.',
+  tasks:['Servera gäster och duka av','Hjälpa till i köket med enklare förberedelser','Hålla ordning i salong och diskområde'],
+  reqs:['Serviceminded och stresstålig','Kunna arbeta kvällar och helger vid behov','Kunskaper i svenska eller engelska']},
+ {id:6,demo:true,title:'Ekonomiassistent',ort:'Västerås',omr:'Ekonomi',form:'Konsultuppdrag',
+  desc:'Ett medelstort företag behöver förstärka ekonomiavdelningen under en period. Uppdraget passar dig som gillar att arbeta strukturerat med siffror.',
+  tasks:['Hantera leverantörs- och kundfakturor','Bokföra löpande affärshändelser','Göra avstämningar och hjälpa till vid månadsbokslut'],
+  reqs:['Gymnasial utbildning inom ekonomi eller motsvarande erfarenhet','Vana vid något ekonomisystem','God noggrannhet och struktur']}
+];
+
+var $ = function(id){return document.getElementById(id)};
+var q=$('q'), ort=$('ort'), omr=$('omr'), grid=$('grid'), empty=$('empty'), count=$('count'), dlg=$('dlg');
+
+function uniq(k){return jobs.map(function(j){return j[k]}).filter(function(v,i,a){return a.indexOf(v)===i}).sort(function(a,b){return a.localeCompare(b,'sv')})}
+uniq('ort').forEach(function(v){ort.add(new Option(v,v))});
+uniq('omr').forEach(function(v){omr.add(new Option(v,v))});
+if(jobs.some(function(j){return j.demo})) $('notice').hidden=false;
+
+function card(j){
+  return '<article class="job">'+(j.demo?'<span class="badge">DEMO</span>':'')+
+  '<h3>'+j.title+'</h3>'+
+  '<dl class="meta"><dt>Ort</dt><dd>'+j.ort+'</dd><dt>Område</dt><dd>'+j.omr+'</dd><dt>Anställning</dt><dd>'+j.form+'</dd></dl>'+
+  '<p>'+j.desc+'</p>'+
+  '<button type="button" class="btn" data-id="'+j.id+'" aria-label="Läs mer om '+j.title+'">Läs mer</button></article>';
+}
+
+function render(){
+  var t=q.value.trim().toLowerCase();
+  var list=jobs.filter(function(j){
+    return (!ort.value||j.ort===ort.value)&&(!omr.value||j.omr===omr.value)&&
+      (!t||(j.title+' '+j.ort+' '+j.omr+' '+j.form+' '+j.desc).toLowerCase().indexOf(t)>-1);
+  });
+  grid.innerHTML=list.map(card).join('');
+  empty.hidden=list.length>0;
+  count.textContent='Visar '+list.length+' av '+jobs.length+' jobb';
+}
+
+function clearAll(){q.value='';ort.value='';omr.value='';render();q.focus()}
+[q,ort,omr].forEach(function(e){e.addEventListener('input',render)});
+$('reset').onclick=clearAll; $('reset2').onclick=clearAll;
+
+function li(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-id]'); if(!b) return;
+  var j=jobs.filter(function(x){return x.id==b.dataset.id})[0];
+  dlg.innerHTML='<div class="dlg"><button type="button" class="btn ghost x" id="cls">Stäng</button>'+
+    (j.demo?'<span class="badge">DEMO</span>':'')+
+    '<h2 id="dtitle">'+j.title+'</h2>'+
+    '<dl class="meta"><dt>Ort</dt><dd>'+j.ort+'</dd><dt>Område</dt><dd>'+j.omr+'</dd><dt>Anställning</dt><dd>'+j.form+'</dd></dl>'+
+    '<h3>Beskrivning</h3><p>'+j.desc+'</p>'+
+    '<h3>Arbetsuppgifter</h3><ul>'+li(j.tasks)+'</ul>'+
+    '<h3>Krav</h3><ul>'+li(j.reqs)+'</ul>'+
+    (j.demo?'<p class="dnote">Det här är en demoannons och inte en riktig tjänst. Knappen nedan går till vår intresseanmälan.</p>':'')+
+    '<div class="actions"><a class="btn" href="'+APPLY_URL+'">Ansök här</a></div></div>';
+  dlg.showModal();
+  $('cls').onclick=function(){dlg.close()};
+});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+render();
+</script>
 </body>
 </html>
