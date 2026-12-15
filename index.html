@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<meta name="google-site-verification" content="ypCF53flVr4lqQjXQxU0JEnzz7exhnS8NDb22QU5Cmg" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Framtiva Bemanning | Bemanning & Rekrytering</title>
@@ -11,6 +9,10 @@
 <meta property="og:locale" content="sv_SE">
 <meta property="og:title" content="Framtiva Bemanning | Bemanning & Rekrytering">
 <meta property="og:description" content="Vi vill föra samman företag med människor som vill utvecklas och bidra.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.className='js'</script>
 <style>
 :root{--bg:#10233F;--bg2:#142B49;--deep:#0B192D;--card:#193653;--line:#34516F;--text:#fff;--muted:#D1DDED;--sky:#A9C9EF;--amber:#F5B94A;--serif:Georgia,"Times New Roman",serif}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -19,43 +21,53 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--tex
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:8%;top:-60px;background:#fff;color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:bold;z-index:100}
 .skip:focus{top:10px}
-.wrap{max-width:1100px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto;position:relative}
 h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
+.lead{color:var(--muted);font-size:18px;max-width:620px}
 
-header{position:sticky;top:0;z-index:50;background:rgba(16,35,63,.96);border-bottom:1px solid #294363;padding:16px 8%}
+header{position:sticky;top:0;z-index:50;background:rgba(16,35,63,.94);backdrop-filter:blur(8px);border-bottom:1px solid #294363;padding:12px 8%}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{color:var(--text);text-decoration:none;font-size:24px;font-weight:bold;letter-spacing:2px;line-height:1.3}
-.logo span{display:block;font-size:11px;letter-spacing:5px;font-weight:normal;color:var(--sky)}
+.logo{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:bold 22px/1.2 var(--serif);letter-spacing:.12em}
+.logo svg{height:46px;width:auto;flex:none}
+.logo small{display:block;font:11px Arial,sans-serif;letter-spacing:.5em;color:var(--sky);margin-top:3px}
 nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 nav a{color:var(--text);text-decoration:none;font-size:15px}
 nav a:hover{color:var(--sky)}
-
-.btn{display:inline-block;background:var(--amber);color:var(--bg);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:background .2s}
-.btn:hover{background:#FFD27F}
+.btn{display:inline-block;background:var(--amber);color:var(--bg);padding:14px 28px;border-radius:999px;text-decoration:none;font:bold 16px Arial,Helvetica,sans-serif;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#FFD27F;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--sky)}
+.btn.ghost:hover{background:rgba(169,201,239,.15)}
 nav .btn{padding:9px 20px;font-size:14px}
 nav .btn:hover{color:var(--bg)}
 
 section{padding:96px 8%}
 .alt{background:var(--bg2)}
-h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
-.lead{color:var(--muted);font-size:18px;max-width:620px}
 
-/* Hero */
-.hero{padding-top:72px;padding-bottom:96px}
+.hero{position:relative;overflow:hidden;padding-top:80px;padding-bottom:100px;background:radial-gradient(800px 480px at 85% 15%,rgba(169,201,239,.16),transparent 65%),radial-gradient(600px 360px at 0% 100%,rgba(245,185,74,.07),transparent 65%),var(--bg)}
+.hero::before{content:"";position:absolute;right:-90px;top:30px;width:520px;height:640px;border:2px solid rgba(169,201,239,.1);border-bottom:0;border-radius:999px 999px 0 0}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
 .hero h1{font-size:clamp(40px,5.6vw,66px);margin-bottom:26px}
 .hero p{color:var(--muted);font-size:19px;max-width:520px}
-.hero .btn{margin-top:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .arch{position:relative;max-width:440px;margin-left:auto;width:100%}
 .arch::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:2px solid var(--sky);border-radius:999px 999px 18px 18px}
-.arch img{position:relative;display:block;width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:999px 999px 18px 18px;background:var(--card)}
+.arch img{position:relative;display:block;width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:999px 999px 18px 18px;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 
-/* Jobs */
-.panel{display:flex;justify-content:space-between;align-items:center;gap:36px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:52px}
-.panel h2{margin-bottom:14px}
-.panel .lead{max-width:600px}
+.values{padding:0 8%;background:var(--bg2);border-top:1px solid #294363;border-bottom:1px solid #294363}
+.values .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.val{padding:38px 32px}
+.val+.val{border-left:1px solid var(--line)}
+.val h3{font-size:24px;margin-bottom:6px}
+.val h3::before{content:"";display:block;width:34px;height:3px;background:var(--amber);margin-bottom:14px}
+.val p{color:var(--muted);font-size:15px}
 
-/* Steps */
+.paths .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.path{background:linear-gradient(150deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:46px;transition:border-color .2s}
+.path:hover{border-color:var(--sky)}
+.path h3{font-size:30px;margin-bottom:12px}
+.path p{color:var(--muted);margin-bottom:26px}
+
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:56px}
 .steps li{position:relative;padding-top:68px;counter-increment:s}
 .steps li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--amber);color:var(--bg);font:bold 20px var(--serif);display:grid;place-items:center}
@@ -64,59 +76,74 @@ h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
 .steps h3{font-size:24px;margin-bottom:10px}
 .steps p{color:var(--muted)}
 
-/* About */
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .about h2{font-size:clamp(32px,4.4vw,48px);margin:0}
 .about p{color:var(--muted);font-size:18px;margin-bottom:18px}
 
-/* Contact */
 .contact .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 form{display:grid;gap:18px}
 label{display:block;font-size:14px;margin-bottom:6px;color:var(--muted)}
 .opt{color:#9FB2C9}
 input,textarea{width:100%;padding:14px;border:1px solid #6B84A0;border-radius:8px;background:var(--bg);color:#fff;font:16px Arial,Helvetica,sans-serif}
+input:focus,textarea:focus{border-color:var(--amber)}
 input::placeholder,textarea::placeholder{color:#A9B9CB}
 textarea{min-height:150px;resize:vertical}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
 .consent input{width:20px;height:20px;margin-top:3px;flex:none}
 .consent label{margin:0}
-.consent a,.policy a{color:var(--sky)}
+.consent a,.policy a,footer a{color:var(--sky)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn:disabled{opacity:.6;cursor:wait}
 .status{min-height:1.5em;text-align:center;font-size:15px}
 .status.ok{color:#9BE3B0}.status.err{color:#FFB4B4}
 
-/* Policy */
 .policy{max-width:750px;margin:0 auto}
 .policy summary{cursor:pointer;font:bold 22px var(--serif);padding:6px 0}
 .policy h3{font-size:19px;margin:26px 0 6px}
 .policy p{color:var(--muted)}
 
-footer{background:var(--deep);border-top:1px solid #294363;text-align:center;padding:34px 8%;color:var(--muted)}
-footer a{color:var(--sky)}
+footer{background:var(--deep);border-top:1px solid #294363;padding:44px 8% 30px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+footer .links a{text-decoration:none}
+footer .links a:hover{text-decoration:underline}
+footer .copy{text-align:center;font-size:14px;margin-top:28px;padding-top:22px;border-top:1px solid #1d3452}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
 
 @media(max-width:860px){
   section{padding:68px 6%}
-  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:56px}
+  .hero::before{display:none}
+  .hero .wrap,.about .wrap,.contact .wrap,.paths .wrap{grid-template-columns:1fr;gap:44px}
   .arch{margin:0 auto 18px;max-width:360px}
+  .values .wrap{grid-template-columns:1fr}
+  .val+.val{border-left:0;border-top:1px solid var(--line)}
   .steps{grid-template-columns:1fr;gap:34px}
   .steps li{padding:0 0 0 66px}
   .steps li::after{display:none}
-  .panel{padding:32px}
+  .path{padding:30px}
   .box{padding:26px}
   header .wrap{justify-content:center}
   nav{justify-content:center;gap:16px}
+  footer .wrap{justify-content:center;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 200 220">
+<path d="M30 205 V100 A70 70 0 0 1 170 100 V205" fill="none" stroke="#A9C9EF" stroke-width="7"/>
+<g transform="translate(0,-12)" fill="none" stroke="#F5B94A" stroke-width="12" stroke-linejoin="miter">
+<path d="M56 170 V90 H118 A18 18 0 0 1 118 126 H100"/><path d="M56 126 H78"/><path d="M100 90 V170 H122 A22 22 0 0 0 122 126 H100"/>
+</g></symbol></svg>
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#home" aria-label="Framtiva Bemanning, till startsidan">FRAMTIVA<span>BEMANNING</span></a>
+    <a class="logo" href="#home" aria-label="Framtiva Bemanning, till startsidan"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#mark"/></svg><div>FRAMTIVA<small>BEMANNING</small></div></a>
     <nav aria-label="Huvudmeny">
       <a href="jobb.html">Lediga jobb</a>
       <a href="#employers">För arbetsgivare</a>
@@ -133,7 +160,7 @@ footer a{color:var(--sky)}
     <div>
       <h1>Mångfalden som bygger Sveriges framtid.</h1>
       <p>Människor och möjligheter hör ihop. Vår vision är att föra samman företag med människor som vill utvecklas och bidra.</p>
-      <a href="jobb.html" class="btn">Se lediga jobb</a>
+      <div class="cta"><a href="jobb.html" class="btn">Se lediga jobb</a><a href="#employers" class="btn ghost">För arbetsgivare</a></div>
     </div>
     <div class="arch">
       <!-- Tips: ladda ner bilden och lägg den på din egen server, t.ex. src="bilder/kollegor.jpg" -->
@@ -142,22 +169,37 @@ footer a{color:var(--sky)}
   </div>
 </section>
 
+<div class="values">
+  <div class="wrap">
+    <div class="val rv"><h3>Människor</h3><p>Vi tror att alla har något värdefullt att bidra med.</p></div>
+    <div class="val rv"><h3>Mångfald</h3><p>Olika bakgrunder och erfarenheter gör arbetsplatser starkare.</p></div>
+    <div class="val rv"><h3>Möjligheter</h3><p>Vi skapar möten där både företag och människor kan växa.</p></div>
+  </div>
+</div>
+
+<section class="paths">
+  <div class="wrap">
+    <div class="path rv"><h3>Söker du jobb?</h3><p>Se vilka tjänster vi har och läs mer om vad de innebär. Lämna gärna en intresseanmälan om du vill att vi hör av oss.</p><a href="jobb.html" class="btn">Se lediga jobb</a></div>
+    <div class="path rv"><h3>Behöver ni personal?</h3><p>Berätta vad ni söker, så hjälper vi er att hitta rätt kompetens och skapa ett samarbete som håller över tid.</p><a href="#contact" class="btn ghost">Kontakta oss</a></div>
+  </div>
+</section>
+
 <section id="employers" class="alt">
   <div class="wrap">
     <h2>För arbetsgivare</h2>
     <p class="lead">Behöver ditt företag personal? Vi hjälper er att hitta rätt kompetens och skapa långsiktiga samarbeten.</p>
     <ol class="steps">
-      <li><h3>Vi lyssnar</h3><p>Du berättar vad ni behöver, hur länge och vilken kultur som finns på arbetsplatsen.</p></li>
-      <li><h3>Vi matchar</h3><p>Vi letar bland våra kandidater efter personer med rätt kompetens och inställning.</p></li>
-      <li><h3>Vi följer upp</h3><p>Vi finns kvar efter start, så att samarbetet fungerar för både er och konsulten.</p></li>
+      <li class="rv"><h3>Vi lyssnar</h3><p>Du berättar vad ni behöver, hur länge och vilken kultur som finns på arbetsplatsen.</p></li>
+      <li class="rv"><h3>Vi matchar</h3><p>Vi letar bland våra kandidater efter personer med rätt kompetens och inställning.</p></li>
+      <li class="rv"><h3>Vi följer upp</h3><p>Vi finns kvar efter start, så att samarbetet fungerar för både er och konsulten.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
-    <h2>Vi bygger en bro mellan arbetssökande och företag.</h2>
-    <div>
+    <h2 class="rv">Vi bygger en bro mellan arbetssökande och företag.</h2>
+    <div class="rv">
       <p>Framtiva Bemanning är en företagsidé med fokus på människor, mångfald och framtidens möjligheter.</p>
       <p>Vi tror att alla människor har något värdefullt att bidra med. Därför vill vi skapa möten där båda sidor vinner: företag får rätt kompetens, och människor får en plats att växa på.</p>
     </div>
@@ -170,23 +212,19 @@ footer a{color:var(--sky)}
       <h2>Kontakta oss</h2>
       <p class="lead">Tveka inte att höra av dig om du har funderingar eller frågor. Vi svarar via e-post. Varmt välkommen!</p>
     </div>
-
     <div class="box">
       <!-- VIKTIGT: Byt DITT_FORM_ID mot ditt ID från formspree.io (gratis konto). -->
-      <form id="contact-form" action="https://formspree.io/f/xqpbbpor" method="POST">
+      <form id="contact-form" action="https://formspree.io/f/DITT_FORM_ID" method="POST">
         <div><label for="namn">Namn</label><input type="text" id="namn" name="Namn" autocomplete="name" required></div>
         <div><label for="tel">Telefonnummer <span class="opt">(valfritt)</span></label><input type="tel" id="tel" name="Telefonnummer" autocomplete="tel"></div>
         <div><label for="epost">E-post</label><input type="email" id="epost" name="E-post" autocomplete="email" required></div>
         <div><label for="rubrik">Rubrik</label><input type="text" id="rubrik" name="Rubrik" required></div>
         <div><label for="meddelande">Ditt meddelande</label><textarea id="meddelande" name="Meddelande" required></textarea></div>
-
         <div class="hp" aria-hidden="true"><label for="website">Lämna detta fält tomt</label><input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-
         <div class="consent">
           <input type="checkbox" id="samtycke" name="Samtycke" value="Ja" required>
           <label for="samtycke">Jag har läst <a href="#integritet">integritetspolicyn</a> och godkänner att Framtiva Bemanning behandlar mina uppgifter för att kunna svara på mitt meddelande.</label>
         </div>
-
         <button type="submit" class="btn" id="send-btn">Skicka meddelande</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
@@ -214,12 +252,21 @@ footer a{color:var(--sky)}
 </main>
 
 <footer>
-  <p>© 2026 FRAMTIVA BEMANNING. Alla rättigheter förbehållna.</p>
-  <p>En företagsidé under utveckling. <a href="#integritet">Integritetspolicy</a></p>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Till toppen"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#mark"/></svg><div>FRAMTIVA<small>BEMANNING</small></div></a>
+    <div class="links"><a href="jobb.html">Lediga jobb</a><a href="#employers">För arbetsgivare</a><a href="#about">Om oss</a><a href="#contact">Kontakta oss</a><a href="#integritet">Integritetspolicy</a></div>
+  </div>
+  <p class="copy">© 2026 FRAMTIVA BEMANNING. Alla rättigheter förbehållna. En företagsidé under utveckling.</p>
 </footer>
 
 <script>
 (function(){
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
   var form=document.getElementById('contact-form'),st=document.getElementById('status'),btn=document.getElementById('send-btn'),pol=document.getElementById('policy');
   function openPolicy(){if(location.hash==='#integritet')pol.open=true}
   openPolicy();window.addEventListener('hashchange',openPolicy);
